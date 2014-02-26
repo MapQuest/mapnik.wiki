@@ -42,3 +42,20 @@ Pair layout arranges the labels in horizontal pairs. The first is aligned left o
 A group rule is defined very similar to a regular style rule. It contains a filter and any number of symbolizers. A group rule can also override the repeat key defined at the group symbolizer level. When the repeat key is defined on the group rule, any label matching this rule will use the rule's repeat key.
 
 ## Examples
+
+Simple XML Example:
+```xml
+<GroupSymbolizer num-columns="2">
+    <SimpleLayout />
+    <GroupRule>
+        <Filter>[ref%].match('US ')</Filter>
+        <PointSymbolizer file="us-shield.png"/>
+        <TextSymbolizer>[num%]</TextSymbolizer>
+    </GroupRule>
+    <GroupRule>
+        <Filter>[ref%].match('I ')</Filter>
+        <PointSymbolizer file="interstate-shield.png"/>
+        <TextSymbolizer>[num%]</TextSymbolizer>
+    </GroupRule>
+</GroupSymbolizer>
+```
